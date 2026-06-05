@@ -5,6 +5,43 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>Aquiora — Private Yacht Club</title>
+    <script>
+      window.onerror = function(message, source, lineno, colno, error) {
+        var div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100vw';
+        div.style.height = '100vh';
+        div.style.backgroundColor = 'rgba(20, 0, 0, 0.95)';
+        div.style.color = '#ff6b6b';
+        div.style.fontFamily = 'monospace';
+        div.style.padding = '20px';
+        div.style.zIndex = '999999';
+        div.style.overflow = 'auto';
+        div.style.boxSizing = 'border-box';
+        div.innerHTML = '<h2>Unhandled Error:</h2><pre>' + message + '\\n\\nSource: ' + source + '\\nLine: ' + lineno + '\\nCol: ' + colno + '\\n\\nStack:\\n' + (error && error.stack ? error.stack : 'N/A') + '</pre>';
+        document.body.appendChild(div);
+        return false;
+      };
+      window.addEventListener('unhandledrejection', function(event) {
+        var div = document.createElement('div');
+        div.style.position = 'fixed';
+        div.style.top = '0';
+        div.style.left = '0';
+        div.style.width = '100vw';
+        div.style.height = '100vh';
+        div.style.backgroundColor = 'rgba(20, 0, 0, 0.95)';
+        div.style.color = '#ff6b6b';
+        div.style.fontFamily = 'monospace';
+        div.style.padding = '20px';
+        div.style.zIndex = '999999';
+        div.style.overflow = 'auto';
+        div.style.boxSizing = 'border-box';
+        div.innerHTML = '<h2>Unhandled Promise Rejection:</h2><pre>' + (event.reason && event.reason.stack ? event.reason.stack : event.reason) + '</pre>';
+        document.body.appendChild(div);
+      });
+    </script>
   </head>
   <body>
     <div id="root"></div>
